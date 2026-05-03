@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TRIX NEWS — Takwardawa Real Info Xpress</title>
+  <meta name="description" content="TRIX NEWS — Takwardawa Real Info Xpress. Bringing Real Info to Every Nigerian Home.">
+  <meta name="author" content="Madaniyyu Halliru">
+  <meta property="og:title" content="TRIX NEWS — Takwardawa Real Info Xpress">
+  <meta property="og:description" content="Real information. Real impact. Nigeria's trusted news source.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* inline critical overrides */
+    [data-theme="dark"] .brand-news { color: #F5ECD0; -webkit-text-stroke: none; }
+  </style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar" id="navbar">
+  <a class="nav-brand" href="#" onclick="showPage('feed')">
+    <span class="brand-trix">TRIX</span><span class="brand-news">News</span>
+  </a>
+
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#" data-page="feed" onclick="showPage('feed')" class="active">🏠 Home</a></li>
+    <li><a href="#" data-page="saved" onclick="showPage('saved')">🔖 Saved</a></li>
+    <li><a href="#" onclick="openCreatePost()">✏ Write</a></li>
+    <li><a href="#" data-page="admin" onclick="showPage('admin')">⚙ Admin</a></li>
+    <li><a href="#" onclick="showPage('register')">👤 Join</a></li>
+  </ul>
+
+  <div class="nav-actions">
+    <button class="dark-toggle" id="dark-toggle" title="Toggle dark mode" aria-label="Toggle dark mode"></button>
+    <div id="nav-user-section" style="display:flex;align-items:center;gap:0.5rem">
+      <button class="btn btn-ghost btn-sm" onclick="showPage('login')">Login</button>
+      <button class="btn btn-primary btn-sm" onclick="showPage('register')">Sign Up</button>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="hero-section">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="ticker">📡 LIVE — TRIX NEWS IS NOW ON AIR</div>
+      <h1>
+        <span>Takwardawa</span><br>
+        Real Info Xpress
+      </h1>
+      <p>Nigeria's trusted source for real, verified, and timely information. From Abuja to Ibadan. From Kano to Lagos.</p>
+      <div style="display:flex;gap:0.75rem;flex-wrap:wrap">
+        <button class="btn btn-primary btn-lg" onclick="showPage('feed')">📰 Read News</button>
+        <button class="btn btn-outline btn-lg" onclick="openCreatePost()">✏ Write Story</button>
+      </div>
+      <p style="margin-top:1rem;font-family:var(--font-mono);font-size:0.65rem;color:var(--text-light);text-transform:uppercase;letter-spacing:1px">
+        © Madaniyyu Halliru &nbsp;·&nbsp; All Rights Reserved
+      </p>
+    </div>
+    <div class="hero-featured" id="hero-featured"></div>
+  </div>
+</section>
+
+<!-- ===== MAIN CONTAINER ===== -->
+<main class="container">
+
+  <!-- ===== FEED VIEW ===== -->
+  <div id="feed-view">
+    <div class="main-layout">
+      <!-- Feed -->
+      <div>
+        <div class="feed-controls">
+          <div class="search-bar">
+            <span class="search-icon">🔍</span>
+            <input type="search" id="search-input" placeholder="Search TRIX News…" autocomplete="off">
+          </div>
+          <div class="filter-tabs">
+            <button class="filter-tab active" onclick="setFilter('all', this)">All</button>
+            <button class="filter-tab" onclick="setFilter('economy', this)">Economy</button>
+            <button class="filter-tab" onclick="setFilter('technology', this)">Tech</button>
+            <button class="filter-tab" onclick="setFilter('politics', this)">Politics</button>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="openCreatePost()">+ New Post</button>
+        </div>
+
+        <div class="posts-feed" id="posts-feed">
+          <!-- Posts rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-card">
+          <h3>🔥 Trending</h3>
+          <div id="trending-list"></div>
+        </div>
+
+        <div class="sidebar-card">
+          <h3>🏷 Topics</h3>
+          <div class="tags-cloud" id="tags-cloud"></div>
+        </div>
+
+        <div class="sidebar-card" style="background:linear-gradient(135deg,var(--gold-dark),var(--gold));border:none">
+          <div style="color:#1A1208">
+            <h3 style="border-color:rgba(0,0,0,0.2);color:#1A1208">📰 About TRIX</h3>
+            <p style="font-size:0.9rem;line-height:1.5;margin-bottom:1rem"><strong>Takwardawa Real Info Xpress</strong> — Nigeria's platform for trusted, real-time news and verified reporting.</p>
+            <p style="font-family:var(--font-mono);font-size:0.65rem;text-transform:uppercase;letter-spacing:1px;opacity:0.7">© Madaniyyu Halliru</p>
+          </div>
+        </div>
+
+        <div class="sidebar-card">
+          <h3>✍ Write For Us</h3>
+          <p style="font-size:0.9rem;color:var(--text-mid);margin-bottom:1rem">Have a story to share? Join the TRIX News community of writers.</p>
+          <button class="btn btn-primary full-width" onclick="openCreatePost()">Submit a Story</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ===== DETAIL VIEW ===== -->
+  <div id="detail-view" style="display:none">
+    <div class="main-layout">
+      <div>
+        <button class="btn btn-ghost btn-sm" onclick="showPage('feed')" style="margin-bottom:1rem">← Back to Feed</button>
+        <div class="post-detail open" id="post-detail">
+          <div id="post-detail-content"></div>
+        </div>
+      </div>
+      <aside class="sidebar" id="sidebar-detail">
+        <div class="sidebar-card">
+          <h3>🔥 More Stories</h3>
+          <div id="trending-list-detail"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ===== ADMIN VIEW ===== -->
+  <div id="admin-view" style="display:none">
+    <div class="admin-panel open">
+      <div class="admin-header">
+        <div>
+          <h1>⚙ Admin Panel</h1>
+          <p>TRIX NEWS — Takwardawa Real Info Xpress</p>
+        </div>
+        <div style="display:flex;gap:0.5rem">
+          <button class="btn btn-sm" style="background:rgba(0,0,0,0.2);color:#1A1208;border:none" onclick="openCreatePost()">+ New Post</button>
+          <button class="btn btn-sm" style="background:rgba(0,0,0,0.15);color:#1A1208;border:none" onclick="showPage('feed')">← Back</button>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-num" id="stat-posts">0</div>
+          <div class="stat-label">Total Posts</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="stat-pub">0</div>
+          <div class="stat-label">Published</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="stat-likes">0</div>
+          <div class="stat-label">Total Likes</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="stat-comments">0</div>
+          <div class="stat-label">Comments</div>
+        </div>
+      </div>
+
+      <!-- Posts Management -->
+      <div class="admin-table-wrap" style="margin-bottom:1.5rem">
+        <div class="admin-table-header">
+          <h3>📰 Posts Management</h3>
+          <button class="btn btn-primary btn-sm" onclick="openCreatePost()">+ New Post</button>
+        </div>
+        <div style="overflow-x:auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Author</th>
+                <th>Date</th>
+                <th>Likes</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-posts-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Users Management -->
+      <div class="admin-table-wrap">
+        <div class="admin-table-header">
+          <h3>👥 Users Management</h3>
+          <button class="btn btn-outline btn-sm" onclick="showPage('register')">+ Add User</button>
+        </div>
+        <div style="overflow-x:auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Joined</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-users-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Demo Credentials Note -->
+      <div class="sidebar-card" style="margin-top:1.5rem;border-color:var(--gold)">
+        <h3>🔑 Demo Login Credentials</h3>
+        <div style="font-family:var(--font-mono);font-size:0.75rem;line-height:2;color:var(--text-mid)">
+          <strong>Admin:</strong> admin@trixnews.com / admin123<br>
+          <strong>Editor:</strong> madaniyyu@trixnews.com / password<br>
+          <strong>Reader:</strong> reader@trixnews.com / reader123
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== LOGIN VIEW ===== -->
+  <div id="login-view" style="display:none;min-height:calc(100vh - 70px);align-items:center;justify-content:center;padding:2rem">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <span class="brand-trix">TRIX</span><span style="color:var(--text-dark)">News</span>
+      </div>
+      <div class="auth-sub">Takwardawa Real Info Xpress</div>
+      <div class="auth-title">Welcome back</div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="login-email" placeholder="you@example.com" autocomplete="email">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="login-password" placeholder="••••••••" autocomplete="current-password">
+      </div>
+      <button class="btn btn-primary btn-lg full-width" onclick="login()">Sign In →</button>
+      <div class="divider">or</div>
+      <button class="btn btn-ghost full-width" onclick="showPage('register')">Create an account</button>
+      <p style="margin-top:1rem;font-family:var(--font-mono);font-size:0.65rem;color:var(--text-light)">
+        Demo: admin@trixnews.com / admin123
+      </p>
+    </div>
+  </div>
+
+  <!-- ===== REGISTER VIEW ===== -->
+  <div id="register-view" style="display:none;min-height:calc(100vh - 70px);align-items:center;justify-content:center;padding:2rem">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <span class="brand-trix">TRIX</span><span style="color:var(--text-dark)">News</span>
+      </div>
+      <div class="auth-sub">Takwardawa Real Info Xpress</div>
+      <div class="auth-title">Create your account</div>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="reg-name" placeholder="Your full name" autocomplete="name">
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="reg-email" placeholder="you@example.com" autocomplete="email">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="reg-password" placeholder="Min. 6 characters" autocomplete="new-password">
+      </div>
+      <button class="btn btn-primary btn-lg full-width" onclick="register()">Create Account →</button>
+      <div class="divider">or</div>
+      <button class="btn btn-ghost full-width" onclick="showPage('login')">Sign in instead</button>
+    </div>
+  </div>
+
+  <!-- ===== SAVED VIEW ===== -->
+  <div id="saved-view" style="display:none">
+    <div class="main-layout">
+      <div>
+        <div class="page-heading">🔖 Saved <span>Posts</span></div>
+        <div id="saved-posts-list"></div>
+      </div>
+      <aside class="sidebar">
+        <div class="sidebar-card">
+          <h3>💡 Tip</h3>
+          <p style="font-size:0.9rem;color:var(--text-mid)">Save any post from the feed to read later. Your saved posts are stored locally on your device.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+</main><!-- end .container -->
+
+<!-- ===== CREATE/EDIT POST MODAL ===== -->
+<div class="modal-overlay" id="post-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="post-modal-title">Create New Post</h2>
+      <button class="modal-close" onclick="closeModal('post-modal')" aria-label="Close">×</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="post-id-hidden">
+      <div class="form-group">
+        <label>Title *</label>
+        <input type="text" id="post-title-input" placeholder="Enter a compelling headline…">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Category *</label>
+          <select id="post-category-input">
+            <option value="Economy">Economy</option>
+            <option value="Education">Education</option>
+            <option value="Agriculture">Agriculture</option>
+            <option value="Technology">Technology</option>
+            <option value="Politics">Politics</option>
+            <option value="Health">Health</option>
+            <option value="Culture">Culture</option>
+            <option value="Sports">Sports</option>
+            <option value="About">About</option>
+          </select>
+        </div>
+        <div class="form-group" style="display:flex;align-items:center;gap:0.5rem;padding-top:1.5rem">
+          <input type="checkbox" id="post-published-input" checked style="width:18px;height:18px;accent-color:var(--gold)">
+          <label style="margin:0;font-family:var(--font-mono);font-size:0.7rem;text-transform:uppercase;letter-spacing:1px;color:var(--text-light)">Publish immediately</label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Excerpt / Summary *</label>
+        <textarea id="post-excerpt-input" placeholder="A brief summary of your story (1–2 sentences)…" style="min-height:80px"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Full Content *</label>
+        <textarea id="post-content-input" placeholder="Write your full article here. Use double line breaks for paragraphs…" style="min-height:220px"></textarea>
+      </div>
+      <div style="display:flex;gap:0.75rem;justify-content:flex-end">
+        <button class="btn btn-ghost" onclick="closeModal('post-modal')">Cancel</button>
+        <button class="btn btn-primary btn-lg" onclick="submitPost()">🚀 Publish Post</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TOAST CONTAINER ===== -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-brand">
+    <span class="brand-trix">TRIX</span><span style="color:var(--text-dark)">News</span>
+  </div>
+  <p>Takwardawa Real Info Xpress — Nigeria's Trusted News Source</p>
+  <p class="copyright">
+    © <span id="year"></span> Copyright: <strong>Madaniyyu Halliru</strong> · All Rights Reserved
+  </p>
+  <p style="margin-top:0.5rem">
+    <a href="#" onclick="showPage('feed')" style="color:var(--gold);text-decoration:none;margin:0 0.5rem">Home</a>
+    <a href="#" onclick="showPage('saved')" style="color:var(--gold);text-decoration:none;margin:0 0.5rem">Saved</a>
+    <a href="#" onclick="showPage('login')" style="color:var(--gold);text-decoration:none;margin:0 0.5rem">Login</a>
+    <a href="#" onclick="showPage('register')" style="color:var(--gold);text-decoration:none;margin:0 0.5rem">Register</a>
+    <a href="#" onclick="showPage('admin')" style="color:var(--gold);text-decoration:none;margin:0 0.5rem">Admin</a>
+  </p>
+</footer>
+
+<script src="js/app.js"></script>
+<script>
+  // Set year in footer
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Filter function accessible inline
+  function setFilter(cat, btn) {
+    state.filterCategory = cat;
+    document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderFeed();
+  }
+
+  // Hamburger menu
+  document.getElementById('hamburger').addEventListener('click', function() {
+    const links = document.getElementById('nav-links');
+    links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
+    links.style.flexDirection = 'column';
+    links.style.position = 'absolute';
+    links.style.top = '70px';
+    links.style.left = '0';
+    links.style.right = '0';
+    links.style.background = 'var(--nav-bg)';
+    links.style.borderBottom = '2px solid var(--gold)';
+    links.style.padding = '1rem';
+    links.style.gap = '0.5rem';
+    links.style.zIndex = '999';
+  });
+</script>
+</body>
+</html>
